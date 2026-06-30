@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Emagreça em 30 Dias — Ebook</title>
+<style>
+  :root{
+    --cream:#FBF6EE;
+    --forest:#1F3A2E;
+    --forest-deep:#142821;
+    --coral:#FF6B4A;
+    --coral-soft:#FFD8C9;
+    --gold:#E0A93C;
+    --line:#D8CDB8;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{
+    background:var(--cream);
+    color:var(--forest-deep);
+    font-family:'Helvetica Neue',Arial,sans-serif;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.display{
+    font-family:Georgia,'Times New Roman',serif;
+    font-weight:700;
+    letter-spacing:-0.01em;
+  }
+  .eyebrow{
+    text-transform:uppercase;
+    letter-spacing:0.18em;
+    font-size:0.72rem;
+    font-weight:700;
+    color:var(--coral);
+  }
+  .wrap{max-width:1040px;margin:0 auto;padding:0 24px;}
+  a{color:inherit;}
+
+  /* HERO */
+  .hero{
+    background:var(--forest);
+    color:var(--cream);
+    padding:64px 0 80px;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero::after{
+    content:"";
+    position:absolute;
+    right:-120px;top:-120px;
+    width:380px;height:380px;
+    border-radius:50%;
+    background:radial-gradient(circle, var(--coral) 0%, transparent 70%);
+    opacity:0.35;
+  }
+  .hero-grid{
+    display:grid;
+    grid-template-columns:1.1fr 0.9fr;
+    gap:48px;
+    align-items:center;
+    position:relative;
+    z-index:1;
+  }
+  .hero h1{
+    font-size:clamp(2.2rem,4.4vw,3.4rem);
+    line-height:1.08;
+    margin:18px 0 20px;
+  }
+  .hero h1 em{
+    font-style:normal;
+    color:var(--coral-soft);
+  }
+  .hero p.lead{
+    font-size:1.08rem;
+    color:#E7E1D2;
+    max-width:480px;
+    margin-bottom:30px;
+  }
+  .badge-row{
+    display:flex;gap:14px;flex-wrap:wrap;
+    margin-bottom:28px;
+  }
+  .badge{
+    background:rgba(255,255,255,0.08);
+    border:1px solid rgba(255,255,255,0.18);
+    border-radius:999px;
+    padding:7px 14px;
+    font-size:0.82rem;
+    color:#EDE7D8;
+  }
+  .cta-btn{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    background:var(--coral);
+    color:#fff;
+    font-weight:700;
+    font-size:1.05rem;
+    padding:18px 30px;
+    border-radius:10px;
+    text-decoration:none;
+    border:none;
+    cursor:pointer;
+    box-shadow:0 10px 24px rgba(255,107,74,0.35);
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .cta-btn:hover{transform:translateY(-2px); box-shadow:0 14px 30px rgba(255,107,74,0.45);}
+  .cta-sub{
+    font-size:0.8rem;
+    color:#BFB8A4;
+    margin-top:10px;
+  }
+
+  /* mock cover */
+  .cover-card{
+    background:linear-gradient(160deg, var(--coral) 0%, #D8492B 100%);
+    border-radius:18px;
+    padding:34px 28px;
+    color:#fff;
+    box-shadow:0 30px 60px rgba(0,0,0,0.35);
+    transform:rotate(2.5deg);
+    position:relative;
+  }
+  .cover-card .tag{
+    font-size:0.7rem;letter-spacing:0.16em;text-transform:uppercase;
+    opacity:0.85;margin-bottom:14px;
+  }
+  .cover-card h3{
+    font-size:1.9rem;line-height:1.15;margin-bottom:14px;
+  }
+  .cover-card .num{
+    font-size:5rem;
+    font-family:Georgia,serif;
+    line-height:0.9;
+    margin:8px 0 4px;
+  }
+  .cover-card .days{font-size:1rem;font-weight:700;letter-spacing:0.05em;}
+  .cover-card--img{
+    background:none;
+    padding:0;
+    box-shadow:none;
+  }
+  .cover-card--img img{
+    display:block;
+    width:100%;
+    border-radius:18px;
+    box-shadow:0 30px 60px rgba(0,0,0,0.35);
+  }
+  .cover-card .price-tag{
+    position:absolute;
+    bottom:-18px;right:-14px;
+    background:var(--forest-deep);
+    color:#fff;
+    border-radius:50%;
+    width:96px;height:96px;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    transform:rotate(-8deg);
+    box-shadow:0 8px 20px rgba(0,0,0,0.4);
+  }
+  .price-tag span:first-child{font-size:0.65rem;}
+  .price-tag span:last-child{font-size:1.15rem;font-weight:700;}
+
+  /* SECTION GENERIC */
+  section{padding:72px 0;}
+  .section-head{max-width:620px;margin-bottom:40px;}
+  .section-head h2{font-size:clamp(1.7rem,3vw,2.3rem);margin-top:10px;}
+  .section-head p{color:#5B5546;margin-top:12px;font-size:1.02rem;}
+
+  /* PROBLEM */
+  .problem-list{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:18px;
+  }
+  .problem-item{
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:20px 22px;
+    display:flex;
+    gap:14px;
+    align-items:flex-start;
+  }
+  .problem-item .x{
+    color:var(--coral);
+    font-weight:700;
+    font-size:1.2rem;
+    line-height:1;
+  }
+  .problem-item p{font-size:0.96rem;color:#4A4536;}
+
+  /* WHAT'S INSIDE - weeks */
+  .weeks{
+    border-left:2px solid var(--line);
+    margin-left:10px;
+  }
+  .week{
+    position:relative;
+    padding:0 0 36px 32px;
+  }
+  .week:last-child{padding-bottom:0;}
+  .week::before{
+    content:attr(data-week);
+    position:absolute;
+    left:-21px;top:0;
+    width:40px;height:40px;
+    background:var(--forest);
+    color:var(--cream);
+    border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    font-family:Georgia,serif;
+    font-size:0.95rem;
+    font-weight:700;
+  }
+  .week h3{font-size:1.2rem;margin-bottom:6px;}
+  .week p{color:#5B5546;font-size:0.96rem;}
+
+  /* TESTIMONIALS */
+  .testi-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+  }
+  .testi-card{
+    background:#fff;
+    border-radius:14px;
+    padding:24px;
+    border:1px solid var(--line);
+  }
+  .testi-card .stars{color:var(--gold);font-size:0.9rem;margin-bottom:10px;}
+  .testi-card p{font-size:0.94rem;color:#3F3B2E;margin-bottom:14px;}
+  .testi-card .who{font-size:0.82rem;font-weight:700;color:var(--forest);}
+  .testi-card .who span{font-weight:400;color:#857E69;}
+
+  /* PRICING */
+  .pricing{
+    background:var(--forest);
+    color:var(--cream);
+    border-radius:24px;
+    padding:56px 40px;
+    text-align:center;
+    position:relative;
+    overflow:hidden;
+  }
+  .pricing::before{
+    content:"";
+    position:absolute;
+    left:-80px;bottom:-80px;
+    width:260px;height:260px;
+    border-radius:50%;
+    background:radial-gradient(circle, var(--coral) 0%, transparent 70%);
+    opacity:0.3;
+  }
+  .pricing-inner{position:relative;z-index:1;}
+  .pricing .eyebrow{color:var(--coral-soft);}
+  .pricing h2{font-size:clamp(1.7rem,3vw,2.2rem);margin:10px 0 22px;}
+  .price-row{
+    display:flex;align-items:baseline;justify-content:center;gap:14px;margin-bottom:8px;
+  }
+  .old-price{
+    text-decoration:line-through;
+    color:#A9A28D;
+    font-size:1.1rem;
+  }
+  .new-price{
+    font-family:Georgia,serif;
+    font-size:3.2rem;
+    font-weight:700;
+    color:#fff;
+  }
+  .new-price sup{font-size:1.3rem;top:-1.4em;}
+  .pricing .cta-sub2{
+    color:#C9C2AC;
+    font-size:0.88rem;
+    margin:14px 0 28px;
+  }
+  .includes{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:10px 24px;
+    margin-top:30px;
+    font-size:0.86rem;
+    color:#D8D2BE;
+  }
+  .includes div::before{content:"✓ ";color:var(--coral-soft);font-weight:700;}
+
+  /* FAQ */
+  .faq-item{
+    border-bottom:1px solid var(--line);
+    padding:20px 0;
+  }
+  .faq-item h3{font-size:1.02rem;margin-bottom:8px;}
+  .faq-item p{color:#5B5546;font-size:0.94rem;}
+
+  footer{
+    background:var(--forest-deep);
+    color:#A9A28D;
+    text-align:center;
+    padding:36px 0;
+    font-size:0.82rem;
+  }
+
+  @media(max-width:760px){
+    .hero-grid{grid-template-columns:1fr;}
+    .cover-card{transform:rotate(0);max-width:320px;margin:0 auto;}
+    .problem-list{grid-template-columns:1fr;}
+    .testi-grid{grid-template-columns:1fr;}
+    .pricing{padding:40px 22px;}
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Método prático · sem mistério, sem milagre</span>
+      <h1>Emagreça em <em>30 dias</em> com um plano que cabe na sua rotina</h1>
+      <p class="lead">Um guia direto ao ponto: o que comer, quando se mover e como manter a constância — dia após dia, sem dietas malucas nem academia o dia inteiro.</p>
+      <div class="badge-row">
+        <span class="badge">📖 Ebook digital (PDF)</span>
+        <span class="badge">📅 Plano de 30 dias</span>
+        <span class="badge">📲 Acesso imediato</span>
+      </div>
+      <a href="https://pay.kiwify.com.br/cDvH2BZ" class="cta-btn">Quero começar hoje →</a>
+      <p class="cta-sub">Pagamento único · acesso vitalício · sem mensalidade</p>
+    </div>
+    <div>
+      <div class="cover-card cover-card--img">
+        <img src="assets/capa-ebook.png" alt="Capa do ebook Emagrecimento em 30 Dias">
+        <div class="price-tag">
+          <span>por</span>
+          <span>R$27,90</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PROBLEMA -->
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">O problema não é falta de força de vontade</span>
+      <h2>Você já tentou de tudo — só faltava um plano que funcionasse de verdade</h2>
+      <p>A maioria das dietas falha porque são genéricas demais ou difíceis demais de manter. Este ebook resolve isso com etapas claras, uma de cada vez.</p>
+    </div>
+    <div class="problem-list">
+      <div class="problem-item">
+        <span class="x">✕</span>
+        <p>Dietas restritivas que duram uma semana e voltam o efeito sanfona</p>
+      </div>
+      <div class="problem-item">
+        <span class="x">✕</span>
+        <p>Planilhas complicadas de calorias que ninguém consegue seguir no dia a dia</p>
+      </div>
+      <div class="problem-item">
+        <span class="x">✕</span>
+        <p>Treinos que exigem horas de academia que você simplesmente não tem</p>
+      </div>
+      <div class="problem-item">
+        <span class="x">✕</span>
+        <p>Falta de constância por não saber exatamente o próximo passo</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- O QUE TEM DENTRO -->
+<section style="background:#F3EDDF;">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">O que você encontra no ebook</span>
+      <h2>Quatro semanas, um objetivo: resultado visível e duradouro</h2>
+    </div>
+    <div class="weeks">
+      <div class="week" data-week="1">
+        <h3>Semana 1 — Reset</h3>
+        <p>Ajuste de hábitos básicos: água, sono, primeiras trocas alimentares simples e organização da rotina.</p>
+      </div>
+      <div class="week" data-week="2">
+        <h3>Semana 2 — Ritmo</h3>
+        <p>Cardápio guiado, lista de compras pronta e introdução de movimento diário sem academia.</p>
+      </div>
+      <div class="week" data-week="3">
+        <h3>Semana 3 — Aceleração</h3>
+        <p>Estratégias para vencer a estagnação, lidar com vontade de doce e manter a disciplina nos fins de semana.</p>
+      </div>
+      <div class="week" data-week="4">
+        <h3>Semana 4 — Consolidação</h3>
+        <p>Como manter o resultado depois dos 30 dias, sem voltar aos hábitos antigos.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DEPOIMENTOS -->
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Quem já seguiu o plano</span>
+      <h2>Resultado de quem aplicou o método</h2>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <p>Segui exatamente as 4 semanas e em um mês já via diferença na roupa. O plano de compras facilitou muito.</p>
+        <div class="who">Camila R. <span>· 34 anos</span></div>
+      </div>
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <p>Gostei de não precisar contar calorias o tempo todo. As instruções diárias deixam tudo simples de seguir.</p>
+        <div class="who">Juliana M. <span>· 41 anos</span></div>
+      </div>
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <p>Pelo preço, o conteúdo é completo. Voltei à semana 4 depois dos 30 dias para manter o resultado.</p>
+        <div class="who">Patrícia A. <span>· 29 anos</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PREÇO -->
+<section id="comprar">
+  <div class="wrap">
+    <div class="pricing">
+      <div class="pricing-inner">
+        <span class="eyebrow">Oferta de lançamento</span>
+        <h2>Comece seu plano de 30 dias agora</h2>
+        <div class="price-row">
+          <span class="old-price">R$67,00</span>
+          <span class="new-price"><sup>R$</sup>27,90</span>
+        </div>
+        <p class="cta-sub2">Pagamento único · acesso imediato após a confirmação</p>
+        <a href="https://pay.kiwify.com.br/cDvH2BZ" class="cta-btn">Comprar agora — R$27,90 →</a>
+        <div class="includes">
+          <div>Ebook completo em PDF</div>
+          <div>Cardápio de 30 dias</div>
+          <div>Lista de compras pronta</div>
+          <div>Acesso vitalício</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Dúvidas frequentes</span>
+      <h2>Antes de começar</h2>
+    </div>
+    <div class="faq-item">
+      <h3>Preciso de academia ou equipamentos?</h3>
+      <p>Não. Os exercícios propostos podem ser feitos em casa, sem equipamentos.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Como recebo o ebook?</h3>
+      <p>Após a confirmação do pagamento, você recebe o link de download em PDF por e-mail, com acesso imediato.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Funciona para qualquer idade?</h3>
+      <p>O plano foi pensado para adultos saudáveis. Em caso de condições médicas específicas, recomendamos consultar um profissional de saúde antes de iniciar qualquer mudança alimentar.</p>
+    </div>
+    <div class="faq-item">
+      <h3>E se eu não conseguir seguir todos os dias?</h3>
+      <p>O plano é flexível: cada semana tem um objetivo, não um cronograma rígido hora a hora — você adapta ao seu ritmo.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>© 2026 — Plano de 30 Dias. Conteúdo informativo, não substitui orientação médica ou nutricional individualizada.</p>
+  </div>
+</footer>
+
+</body>
+</html>
